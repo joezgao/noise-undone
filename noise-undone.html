@@ -69,19 +69,19 @@ h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:30px;let
 .legend sub{font-size:.68em;vertical-align:-.25em;line-height:0;margin-left:1px}
 .end{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#767676;white-space:nowrap}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;cursor:pointer;
-  background:linear-gradient(90deg,var(--accent) calc(var(--u) * 100%),#2a2a2a 0) 22px 50%/calc(100% - 44px) 1px no-repeat;
+  background:linear-gradient(90deg,var(--accent) calc(var(--u) * 100%),var(--faint) 0) 22px 50%/calc(100% - 44px) 1px no-repeat;
   --u:0}
 /* timer dial: hairline track, fine graduations, an index needle (a 44px hit box around a 2px hand with a pivot) */
 input[type=range]::-webkit-slider-runnable-track{height:1px;background:transparent}
 input[type=range]::-moz-range-track{height:1px;background:transparent}
 input[type=range]::-moz-range-progress{background:transparent}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:content-box;width:16px;height:22px;border:solid transparent;border-width:11px 14px;border-radius:0;box-shadow:none;margin-top:-21.5px;
-  background:radial-gradient(circle at 50% 8px,var(--accent) 3.5px,transparent 4px),linear-gradient(var(--accent),var(--accent)) 50% 0/2px 100% no-repeat;background-origin:content-box;background-clip:content-box}
+  background:radial-gradient(circle at 50% 11px,var(--accent) 4.5px,transparent 5px),linear-gradient(var(--accent),var(--accent)) 50% 0/2px 100% no-repeat;background-origin:content-box;background-clip:content-box}
 input[type=range]::-moz-range-thumb{box-sizing:content-box;width:16px;height:22px;border:solid transparent;border-width:11px 14px;border-radius:0;box-shadow:none;
-  background:radial-gradient(circle at 50% 8px,var(--accent) 3.5px,transparent 4px),linear-gradient(var(--accent),var(--accent)) 50% 0/2px 100% no-repeat;background-origin:content-box;background-clip:content-box}
+  background:radial-gradient(circle at 50% 11px,var(--accent) 4.5px,transparent 5px),linear-gradient(var(--accent),var(--accent)) 50% 0/2px 100% no-repeat;background-origin:content-box;background-clip:content-box}
 input[type=range]:focus-visible{outline:0}
-input[type=range]:focus-visible::-webkit-slider-thumb{background:radial-gradient(circle at 50% 8px,var(--accent) 3.5px,#000 4px 5.5px,var(--fg) 6px 7.5px,transparent 8px),linear-gradient(var(--accent),var(--accent)) 50% 0/2px 100% no-repeat;background-origin:content-box;background-clip:content-box}
-input[type=range]:focus-visible::-moz-range-thumb{background:radial-gradient(circle at 50% 8px,var(--accent) 3.5px,#000 4px 5.5px,var(--fg) 6px 7.5px,transparent 8px),linear-gradient(var(--accent),var(--accent)) 50% 0/2px 100% no-repeat;background-origin:content-box;background-clip:content-box}
+input[type=range]:focus-visible::-webkit-slider-thumb{background:radial-gradient(circle at 50% 11px,var(--accent) 4.5px,#000 5px 6.5px,var(--fg) 7px 8.5px,transparent 9px),linear-gradient(var(--accent),var(--accent)) 50% 0/2px 100% no-repeat;background-origin:content-box;background-clip:content-box}
+input[type=range]:focus-visible::-moz-range-thumb{background:radial-gradient(circle at 50% 11px,var(--accent) 4.5px,#000 5px 6.5px,var(--fg) 7px 8.5px,transparent 9px),linear-gradient(var(--accent),var(--accent)) 50% 0/2px 100% no-repeat;background-origin:content-box;background-clip:content-box}
 .controls{pointer-events:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 button{font:500 13px/1 var(--sans);letter-spacing:.02em;border:0;border-radius:999px;cursor:pointer;padding:11px 18px;
   transition:opacity .25s,color .25s,background .25s,box-shadow .25s}
@@ -93,7 +93,6 @@ button{font:500 13px/1 var(--sans);letter-spacing:.02em;border:0;border-radius:9
 .ghost[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft);box-shadow:none}
 .ghost:disabled{opacity:.35;cursor:default}
 .readout{font:400 15px/1 var(--serif);font-style:italic;color:var(--fg);min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
-.readout .n{font:300 1.07em/1 var(--sans);display:inline-block;min-width:3ch;text-align:left;font-style:normal;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .readout small{font:500 10.5px/1 var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#767676;display:block;margin-top:5px}
 :focus-visible{outline:1px solid var(--accent);outline-offset:2px}
 .panel{position:fixed;top:24px;right:max(24px,env(safe-area-inset-right));width:min(420px,calc(100% - 32px));max-height:calc(100% - 48px);overflow:auto;
@@ -203,7 +202,7 @@ button{font:500 13px/1 var(--sans);letter-spacing:.02em;border:0;border-radius:9
   </div>
   <div class="controls">
     <button id="play" aria-pressed="false">Play</button>
-    <div class="readout" id="readout" aria-live="off">t = <span class="n">100</span><small>noise</small></div>
+    <div class="readout" id="readout" aria-live="off">t = 100<small>noise</small></div>
     <button id="renoise" class="ghost">Re-noise</button>
     <button id="guess" class="ghost" aria-pressed="false">Guess</button>
   </div>
@@ -731,7 +730,7 @@ function frame(now) {
   const lab = ti + '|' + phase;
   if (lab !== lastLabel) {
     lastLabel = lab;
-    readout.innerHTML = `t = <span class="n">${ti}</span><small>${phase}</small>`;
+    readout.innerHTML = `t = ${ti}<small>${phase}</small>`;
     scrub.setAttribute('aria-valuetext', `t = ${ti}, ${phase}`);
     const sig = Math.sqrt(MODEL.abar[ti]), noi = Math.sqrt(1 - MODEL.abar[ti]);
     meta.innerHTML = `<div><span>${fmt(N)}</span> points, trefoil knot</div>` +

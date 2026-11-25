@@ -567,8 +567,12 @@ function play() {
   if (dir === 1 && tp >= T - 0.0001) { startReverse(T); }
   setPlaying(true);
 }
+// Autoplay relabels this button 'Play' -> 'Pause' at 0.9 s. A visitor who read the old label and clicks just
+// after would pause the very thing they asked for, so a click in the 1.5 s after the automatic relabel keeps it playing.
+let autoLabelAt = -1e9;
 playBtn.addEventListener('click', () => {
   if (reduceMotion.matches) { stepOnce(); return; }
+  if (playing && performance.now() - autoLabelAt < 1500) return;
   playing ? setPlaying(false) : play();
 });
 function stepOnce() {
@@ -750,7 +754,7 @@ function boot() {
   startReverse(T);
   setPlaying(false);
   requestAnimationFrame(frame);
-  if (!reduceMotion.matches && !STILL) setTimeout(() => { if (!playing && tp === T) play(); }, 900);
+  if (!reduceMotion.matches && !STILL) setTimeout(() => { if (!playing && tp === T) { play(); autoLabelAt = performance.now(); } }, 900);
   reduceMotion.addEventListener && reduceMotion.addEventListener('change', () => setPlaying(false));
 }
 // a small hook for automated checks and screenshots

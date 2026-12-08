@@ -447,7 +447,7 @@ const points = new THREE.Points(pGeo, new THREE.ShaderMaterial({
     void main(){
       vec4 mv = modelViewMatrix * vec4(position, 1.0);
       gl_Position = projectionMatrix * mv;
-      gl_PointSize = aS * uDpr * uScale * mix(3.3, 3.0, uForm) * (10.0 / -mv.z);
+      gl_PointSize = aS * uDpr * uScale * mix(4.0, 3.0, uForm * uForm) * (10.0 / -mv.z);
       vD = clamp((-mv.z - 6.0) / 6.0, 0.0, 1.0);
     }`,
   fragmentShader: `
@@ -456,7 +456,7 @@ const points = new THREE.Points(pGeo, new THREE.ShaderMaterial({
       float r = length(gl_PointCoord - 0.5);
       float a = smoothstep(0.5, 0.08, r);
       vec3 c = mix(vec3(0.55, 0.6, 0.62), uAccent, uForm * (1.0 - uGuess));
-      gl_FragColor = vec4(c * a * mix(0.9, 0.8, uForm) * (1.0 - 0.45 * vD) * (1.0 - 0.4 * uGuess), 1.0);
+      gl_FragColor = vec4(c * a * mix(1.25, 0.8, uForm * uForm) * (1.0 - 0.45 * vD) * (1.0 - 0.4 * uGuess), 1.0);
     }`,
 }));
 scene.add(points);
@@ -577,8 +577,12 @@ function play() {
   if (dir === 1 && tp >= T - 0.0001) { startReverse(T); }
   setPlaying(true);
 }
+// Autoplay relabels this button 'Play' -> 'Pause' at 0.9 s. A visitor who read the old label and clicks just
+// after would pause the very thing they asked for, so a click in the 1.5 s after the automatic relabel keeps it playing.
+let autoLabelAt = -1e9;
 playBtn.addEventListener('click', () => {
   if (reduceMotion.matches) { stepOnce(); return; }
+  if (playing && performance.now() - autoLabelAt < 1500) return;
   playing ? setPlaying(false) : play();
 });
 function stepOnce() {
@@ -761,7 +765,7 @@ function boot() {
   startReverse(T);
   setPlaying(false);
   requestAnimationFrame(frame);
-  if (!reduceMotion.matches && !STILL) setTimeout(() => { if (!playing && tp === T) play(); }, 900);
+  if (!reduceMotion.matches && !STILL) setTimeout(() => { if (!playing && tp === T) { play(); autoLabelAt = performance.now(); } }, 900);
   reduceMotion.addEventListener && reduceMotion.addEventListener('change', () => setPlaying(false));
 }
 // a small hook for automated checks and screenshots

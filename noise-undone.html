@@ -59,7 +59,7 @@ h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:30px;let
 .made::after{content:"";position:absolute;inset:-13px -8px}
 .dock{position:fixed;left:0;right:0;bottom:0;padding:0 max(32px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(32px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center;gap:18px;pointer-events:none}
 .scrub{pointer-events:auto;width:min(760px,100%);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
-.track{position:relative;margin:0 -14px}
+.track{position:relative;margin:0 -14px}   /* token-ok: the track runs under the thumb's 14px side borders so the thumb centre meets both ends */
 .ticks{position:absolute;left:22px;right:22px;top:33px;height:12px;pointer-events:none}
 .ticks span{position:absolute;transform:translateX(-50%);font-size:10px;line-height:1;color:#767676;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ticks i{position:absolute;top:-8px;width:1px;height:2px;background:#3a3a3a;transform:translateX(-50%)}
